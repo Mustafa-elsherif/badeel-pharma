@@ -22,7 +22,9 @@ from badeel.spell import simple
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data"
-STATUS = ["sold", "not available", "cancelled", "not yet sold", "smuggled"]
+STATUS = ["sold", "not available", "cancelled", "not yet sold", "smuggled", "hospitals only"]
+HOW = ["", "melts", "chewed", "in water"]
+ROUTES = ["muscle", "vein", "under the skin", "joint", "eye"]
 
 
 def main() -> None:
@@ -54,6 +56,7 @@ def main() -> None:
                 g.release,
                 how,
                 reasons.index(why) if why else -1,
+                int(g.micro),
             ]
         )
     market = {
@@ -73,6 +76,8 @@ def main() -> None:
         "count": [number(p.label.count, 0) for p in kept],
         "status": [STATUS.index(p.label.status) for p in kept],
         "group": [p.group for p in kept],
+        "how": [HOW.index(p.label.how) for p in kept],
+        "routes": [sum(1 << ROUTES.index(r) for r in p.label.routes) for p in kept],
         "why": [whys.index(p.why_not) for p in kept],
         "alone": [[active[i] for i in p.ingredients] if p.group < 0 else 0 for p in kept],
     }
