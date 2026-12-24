@@ -8,6 +8,7 @@ ingredients keeps a product on its own.
 from __future__ import annotations
 
 import csv
+import statistics
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,6 +30,7 @@ FAMILY = {  # forms that a pharmacist would treat as the same kind of thing
 UNKNOWN = {"", "powder", "spray", "shampoo", "lotion", "mouth wash"}
 BY_VOLUME = {"oral liquid", "oral drops", "eye drops", "ear drops", "nasal", "infusion"}
 TOPICAL = {"cream", "ointment", "gel", "eye ointment"}
+OLD = 0.3  # a price under this share of the group's middle price is probably out of date
 
 
 @dataclass
@@ -83,6 +85,15 @@ class Group:
     @property
     def makers(self) -> set[str]:
         return {p.maker for p in self.sold}
+
+    @property
+    def old_prices(self) -> set[int]:
+        """Rows priced so far below the rest that the price has probably not been updated."""
+        priced = [p for p in self.sold if p.unit_price]
+        if len(priced) < 4:
+            return set()
+        middle = statistics.median(p.unit_price for p in priced)
+        return {p.row for p in priced if p.unit_price < OLD * middle}
 
 
 def _maker(text: str) -> tuple[str, str]:

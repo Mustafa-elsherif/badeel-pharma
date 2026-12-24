@@ -111,3 +111,14 @@ def test_price_of_one_tablet():
 )
 def test_when_not_to_switch(what, family, release, kind, level):
     assert care((what,), family, release, kind)[0] == level
+
+
+def test_a_price_far_below_the_rest_is_pointed_out():
+    made = [
+        product(i, f"X{i} 5 MG 10 TABS.", "AMLODIPINE", price=price)
+        for i, price in enumerate((2, 30, 33, 36, 40))
+    ]
+    (group,) = compare(made)
+    assert group.old_prices == {0}
+    (few,) = compare(made[:3])
+    assert few.old_prices == set(), "three prices are too few to say which one is odd"
