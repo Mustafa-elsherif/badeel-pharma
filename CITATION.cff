@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use Badeel, please cite it as below, and cite the Egyptian Drug Database for the list.
+title: "Badeel: equivalent medicines on the Egyptian market, and who makes them"
+type: software
+authors:
+  - family-names: ElSherif
+    given-names: Mustafa
+repository-code: https://github.com/Mustafa-elsherif/badeel-pharma
+license: MIT
+version: 0.1.0
+date-released: "2026-12-24"
+keywords: [medicines, generic substitution, Egypt, cross-script search, supply resilience]
