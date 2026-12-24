@@ -1,0 +1,10 @@
+name: Something does not work · حاجة مش شغالة
+description: The page, the command or the assistant server
+body:
+  - type: textarea
+    id: steps
+    attributes: { label: "What you did, and what happened · عملت إيه وحصل إيه" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: "Phone or computer, and browser · نوع الجهاز والمتصفح" }

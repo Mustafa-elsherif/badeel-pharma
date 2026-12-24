@@ -1,0 +1,16 @@
+name: Two products that are not the same · منتجين مش زي بعض
+description: The most important kind of mistake. It is fixed before anything else.
+labels: [wrong match]
+body:
+  - type: input
+    id: one
+    attributes: { label: "First product, as the page shows it · المنتج الأول", placeholder: "AUGMENTIN 1 GM 14 F.C.TABS." }
+    validations: { required: true }
+  - type: input
+    id: other
+    attributes: { label: "Second product · المنتج التاني" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "What differs, and how you know · إيه الفرق وعرفت منين" }
+    validations: { required: true }

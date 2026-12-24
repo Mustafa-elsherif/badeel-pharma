@@ -1,0 +1,12 @@
+name: A name the search did not find · اسم البحث ما لقاهوش
+description: How you wrote it and which medicine you meant. Real spellings make the search better.
+labels: [spelling]
+body:
+  - type: input
+    id: typed
+    attributes: { label: "What you typed · كتبته إزاي" }
+    validations: { required: true }
+  - type: input
+    id: meant
+    attributes: { label: "What you meant · كنت تقصد إيه" }
+    validations: { required: true }

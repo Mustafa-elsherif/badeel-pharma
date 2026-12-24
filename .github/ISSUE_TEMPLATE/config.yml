@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Mustafa-elsherif/badeel-pharma/security/advisories/new
+    about: Privately, not in a public issue.
+  - name: A side effect, or a medicine you cannot find
+    url: https://www.edaegypt.gov.eg/
+    about: The Egyptian Drug Authority handles these. Its hotline is 15301.
