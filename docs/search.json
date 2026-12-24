@@ -1,11 +1,11 @@
 {
- "names": 17787,
- "learned from": 15754,
+ "names": 17752,
+ "learned from": 15733,
  "tests": {
   "Everyday Arabic spellings, by hand": {
    "model": {
     "asked": 191,
-    "in first 1": 0.9738,
+    "in first 1": 0.9843,
     "in first 5": 0.9948,
     "in first 10": 0.9948
    },
@@ -25,61 +25,61 @@
   "Arabic as heard, names never seen": {
    "model": {
     "asked": 1000,
-    "in first 1": 0.983,
-    "in first 5": 1.0,
+    "in first 1": 0.984,
+    "in first 5": 0.999,
     "in first 10": 1.0
    },
    "nearest spelling on the list": {
     "asked": 1000,
-    "in first 1": 0.748,
-    "in first 5": 0.83,
-    "in first 10": 0.855
+    "in first 1": 0.725,
+    "in first 5": 0.805,
+    "in first 10": 0.824
    },
    "consonants, by rules": {
     "asked": 1000,
     "in first 1": 0.765,
-    "in first 5": 0.932,
-    "in first 10": 0.956
+    "in first 5": 0.925,
+    "in first 10": 0.955
    }
   },
   "Arabic with a slip, names never seen": {
    "model": {
     "asked": 1000,
-    "in first 1": 0.919,
-    "in first 5": 0.983,
-    "in first 10": 0.988
+    "in first 1": 0.901,
+    "in first 5": 0.978,
+    "in first 10": 0.99
    },
    "nearest spelling on the list": {
     "asked": 1000,
-    "in first 1": 0.673,
-    "in first 5": 0.767,
-    "in first 10": 0.798
+    "in first 1": 0.609,
+    "in first 5": 0.719,
+    "in first 10": 0.76
    },
    "consonants, by rules": {
     "asked": 1000,
-    "in first 1": 0.62,
-    "in first 5": 0.812,
-    "in first 10": 0.861
+    "in first 1": 0.618,
+    "in first 5": 0.802,
+    "in first 10": 0.843
    }
   },
   "Latin with a slip, names never seen": {
    "model": {
     "asked": 1000,
-    "in first 1": 0.956,
+    "in first 1": 0.952,
     "in first 5": 0.993,
-    "in first 10": 0.995
+    "in first 10": 0.997
    },
    "nearest spelling on the list": {
     "asked": 1000,
-    "in first 1": 0.956,
-    "in first 5": 0.991,
-    "in first 10": 0.995
+    "in first 1": 0.96,
+    "in first 5": 0.992,
+    "in first 10": 0.998
    },
    "consonants, by rules": {
     "asked": 1000,
-    "in first 1": 0.68,
-    "in first 5": 0.867,
-    "in first 10": 0.904
+    "in first 1": 0.695,
+    "in first 5": 0.876,
+    "in first 10": 0.915
    }
   }
  }
