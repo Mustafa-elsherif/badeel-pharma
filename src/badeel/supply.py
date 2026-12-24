@@ -43,9 +43,8 @@ def medicines(groups: list[Group]) -> dict[str, set[str]]:
     """Each combination of ingredients, and the makers still selling it in any strength or form."""
     out: dict[str, set[str]] = defaultdict(set)
     for g in groups:
-        for p in g.sold:
-            if p.maker:
-                out["+".join(g.ingredients)].add(p.maker)
+        for maker in g.makers - {""}:
+            out["+".join(g.ingredients)].add(maker)
     return dict(out)
 
 

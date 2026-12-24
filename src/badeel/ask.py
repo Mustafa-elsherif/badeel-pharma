@@ -17,16 +17,23 @@ from .spell import simple
 from .supply import medicines, prescribed
 
 NEAR = 0.3  # how much less alike than the best match a suggestion may be
+RELEASED = {
+    "modified": "slow release",
+    "enteric": "enteric coated",
+    "under the tongue": "kept under the tongue",
+    "in the cheek": "kept in the cheek",
+}
+TAKEN = {"melts": "melts in the mouth", "chewed": "chewed", "in water": "put in water first"}
 LEVEL = ["a pharmacist can offer it", "ask the doctor first", "only the treating doctor decides"]
 
 
-def amount(strength: tuple) -> str:
-    """(5, mg, ml) as "5 mg/ml", and small amounts in micrograms as boxes print them."""
+def amount(strength: tuple, micro: bool = False) -> str:
+    """(5, mg, ml) as "5 mg/ml", and in micrograms where that is what the boxes print."""
     out = []
     for v, unit, per in strength:
         if unit == "%":
             text = f"{v:g}%"
-        elif unit == "mg" and v < 0.1:
+        elif unit == "mg" and (micro and v < 10 or v < 0.1):
             text = f"{round(v * 1000, 4):g} mcg"
         else:
             text = f"{v:,.10g} {'IU' if unit == 'iu' else unit}"
@@ -97,9 +104,8 @@ class Market:
         level, why = self.care(g)
         out = base | {
             "active_ingredients": list(g.ingredients),
-            "strength": amount(g.strength),
-            "form": f"{g.family}{', slow release' if g.release == 'modified' else ''}"
-            + (", enteric coated" if g.release == "enteric" else ""),
+            "strength": amount(g.strength, g.micro),
+            "form": g.family + (f", {RELEASED[g.release]}" if g.release else ""),
             "care": LEVEL[level],
         }
         if why:
@@ -112,7 +118,7 @@ class Market:
             }
         old = g.old_prices
         same = sorted(
-            (q for q in g.sold if q is not p),
+            (q for q in g.sold if q is not p and q.fits(p)),
             key=lambda q: (q.row in old, q.unit_price or 1e9, q.name),
         )
         mine = p.unit_price
@@ -126,6 +132,7 @@ class Market:
                 "against_yours": round(q.unit_price / mine, 2) if mine and q.unit_price else None,
                 "price_may_be_old": q.row in old,
             }
+            | ({"taken": TAKEN[q.label.how]} if q.label.how else {})
             for q in same
         ]
         if not same:
