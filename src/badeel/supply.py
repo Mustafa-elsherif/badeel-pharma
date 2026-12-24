@@ -7,6 +7,7 @@ is a maximum-coverage problem over sets of makers, solved exactly as an integer 
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -16,12 +17,26 @@ from scipy.sparse import coo_matrix
 
 from .market import Group
 
+SOFT = re.compile(  # classes of supplements, cosmetics and other things nobody is prescribed
+    r"VITAMIN|SUPPLEMENT|HERB|SKIN|HAIR|COSMET|ANTIOXID|MINERAL|WEIGHT|TONIC|WHITEN|MOISTUR|"
+    r"IMMUN\w* (?:BOOST|STIM)|SUN |CARE|MASSAGE|OMEGA|NUTRI|FOOD|DIET|SWEET|MEMORY|ENERGY|"
+    r"LACTOFERRIN|JOINT|STERILE|PROTEIN|SOAP|SHAMPOO|ACNE|ANTISEPTIC|COUGH|COLD",
+    re.IGNORECASE,
+)
+
 
 @dataclass
 class Worst:
     makers: list[str]
     lost: list[str]  # medicines that nobody sells any more
     proved: bool
+
+
+def prescribed(groups: list[Group]) -> list[Group]:
+    """Leaves out what is sold beside medicines, and what the list gives no class for."""
+    return [
+        g for g in groups if g.products[0].drug_class and not SOFT.search(g.products[0].drug_class)
+    ]
 
 
 def medicines(groups: list[Group]) -> dict[str, set[str]]:
@@ -46,7 +61,7 @@ def worst(made_by: dict[str, set[str]], k: int, seconds: float = 120) -> Worst:
     row, col, val = [], [], []
     r = 0
     for j, name in enumerate(names):
-        for b in made_by[name]:
+        for b in sorted(made_by[name]):  # the same order every run
             row += [r, r]
             col += [n + j, at[b]]
             val += [1.0, -1.0]
