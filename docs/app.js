@@ -34,13 +34,22 @@
     suppository: ["لبوسة", "suppository", "لبوس", "suppositories"], vaginal: ["وحدة", "piece", "مهبلي", "vaginal"],
     patch: ["لصقة", "patch", "لصقات", "patches"], inhaler: ["وحدة", "unit", "للاستنشاق", "inhaler"],
     pen: ["قلم", "pen", "أقلام", "pens"], lozenge: ["قرص", "lozenge", "استحلاب", "lozenges"], gummy: ["قطعة", "piece", "حلوى", "gummies"],
+    nebulizer: ["أمبول", "ampoule", "لجهاز البخار", "for the nebulizer"], "skin solution": ["مل", "ml", "محلول للجلد", "skin solution"],
+    "mouth gel": ["جرام", "g", "جل للفم", "mouth gel"], "skin sachet": ["كيس", "sachet", "أكياس جل للجلد", "sachets of skin gel"],
+    irrigation: ["مل", "ml", "محلول غسيل", "irrigation"],
   };
+  const RELEASED = { modified: ["ممتد المفعول", "slow release"], enteric: ["مغلّف ضد حمض المعدة", "enteric coated"],
+    "under the tongue": ["تحت اللسان", "under the tongue"], "in the cheek": ["بين الخد واللثة", "in the cheek"] };
+  const TAKEN = [null, ["يدوب في البق", "melts in the mouth"], ["للمضغ", "chewed"], ["يدوب في المية الأول", "put in water first"]];
   const form = (f, i) => (FORMS[f] ? FORMS[f][ar() ? i : i + 1] : f);
   const WHY = {
     "no strength on the label": ["التركيز مش مكتوب في اسمه، فمش هنقدر نقارنه.", "Its name does not give a strength, so it cannot be compared."],
     "form not known": ["شكل الدواء مش واضح من اسمه.", "Its name does not make the form clear."],
     "one amount for several ingredients": ["فيه أكتر من مادة وتركيز واحد مكتوب، ومش واضح نصيب كل مادة.", "It has several ingredients and one amount, so each one’s share is not clear."],
     "amounts listed in different orders": ["الشركات بتكتب تركيزات المادتين بترتيب مختلف، وممكن نخلط بينهم.", "Makers write the two strengths in different orders, and they could be mixed up."],
+    "no volume beside the strength": ["التركيز مكتوب من غير ما يقول في كام مل.", "It gives a strength without saying in how many ml."],
+    "the amount may be of the mineral or of its salt": ["الرقم ممكن يكون وزن المعدن نفسه أو وزن الملح بتاعه، والفرق كبير.", "The amount could be of the mineral or of its salt, and the difference is large."],
+    "more than one could swallow, so probably a slip": ["الرقم المكتوب مستحيل، وغالبًا غلطة في القائمة.", "The amount written is impossible, so it is probably a slip in the list."],
     "amounts do not match the ingredients": ["عدد التركيزات المكتوبة مش زي عدد المواد.", "It lists a different number of strengths and ingredients."],
   };
   const COLOURS = ["#1f6d4c", "#b8431d", "#24528a", "#86306a", "#8d6200", "#2f6a78", "#74422a", "#53641f"];
@@ -50,7 +59,7 @@
   function strength(g) {
     const unit = { mg: "mg", iu: "IU", "%": "%", meq: "mEq", mmol: "mmol" };
     const amount = ([v, u, per]) => {
-      const small = u === "mg" && v < 0.1, tidy = (x) => String(+x.toFixed(4)).replace(/\B(?=(\d{3})+(?!\d|\.))/g, (m, _, at, s) => (s.includes(".") && at > s.indexOf(".") ? "" : ","));
+      const small = u === "mg" && (v < 0.1 || (g[6] && v < 10)), tidy = (x) => String(+x.toFixed(4)).replace(/\B(?=(\d{3})+(?!\d|\.))/g, (m, _, at, s) => (s.includes(".") && at > s.indexOf(".") ? "" : ","));
       const base = u === "%" ? `${tidy(v)}%` : small ? `${tidy(v * 1000)} mcg` : `${tidy(v)} ${unit[u] || u}`;
       return per ? (per.startsWith("in ") ? `${base} ${per}` : `${base}/${per}`) : base;
     };
@@ -119,9 +128,9 @@
     } else if (i === mine) versus = make("span", {}, both("اللي معاك", "yours"));
     const state = M.status[i];
     const price = make("div", { class: "price" },
-      state ? make("span", {}, [null, both("غير متوفر", "Not available"), both("ملغي", "Cancelled"), both("لم يُطرح بعد", "Not sold yet"), both("مهرّب، لا تشتريه", "Smuggled: do not buy")][state])
+      state ? make("span", {}, [null, both("غير متوفر", "Not available"), both("ملغي", "Cancelled"), both("لم يُطرح بعد", "Not sold yet"), both("مهرّب، لا تشتريه", "Smuggled: do not buy"), both("للمستشفيات فقط", "Hospitals only")][state])
         : make("span", {}, make("b", {}, unit ? pounds(unit) : pounds(M.price[i])), unit ? both(` / ${form(f, 0)}`, ` a ${form(f, 0)}`) : both(" / العلبة", " a pack")),
-      state ? null : versus, state || !unit || unit === M.price[i] ? null : make("small", {}, both(`العلبة ${pounds(M.price[i])}`, `Pack ${pounds(M.price[i])}`)));
+      TAKEN[M.how[i]] ? make("small", { class: "taken" }, both(...TAKEN[M.how[i]])) : null, state ? null : versus, state || !unit || unit === M.price[i] ? null : make("small", {}, both(`العلبة ${pounds(M.price[i])}`, `Pack ${pounds(M.price[i])}`)));
     return make("div", { class: `pack${i === mine ? " yours" : ""}${state ? " gone" : ""}` }, box, price);
   }
 
@@ -149,12 +158,14 @@
         M.alone[i] && M.alone[i].length ? make("p", { dir: "ltr" }, actives(M.alone[i])) : null,
         make("p", {}, both("خد العلبة معاك واسأل الصيدلي.", "Take the box with you and ask the pharmacist.")))];
     }
-    const g = M.groups[k], f = M.families[g[2]], level = g[4], same = M.byGroup[k].filter((j) => j !== i);
+    const g = M.groups[k], f = M.families[g[2]], level = g[4];
+    const fits = (j) => !M.routes[i] || !M.routes[j] || (M.routes[i] & M.routes[j]) > 0; // not a vein-only vial for a muscle-only one
+    const same = M.byGroup[k].filter((j) => j !== i && fits(j));
     const stale = old(k), sold = same.filter((j) => !M.status[j]).sort((a, b) => stale(a) - stale(b) || (M.unit[a] ?? 1e9) - (M.unit[b] ?? 1e9));
     const gone = same.filter((j) => M.status[j]);
-    const makers = new Set(M.byGroup[k].filter((j) => !M.status[j]).map((j) => M.maker[j])).size;
+    const makers = new Set(M.byGroup[k].filter((j) => !M.status[j] || M.status[j] === 5).map((j) => M.maker[j])).size;
     const reason = g[5] >= 0 ? M.reasons[g[5]] : null;
-    const about = `${form(f, 2)}${g[3] === "modified" ? both("، ممتد المفعول", ", slow release") : g[3] === "enteric" ? both("، مغلّف ضد حمض المعدة", ", enteric coated") : ""}`;
+    const about = `${form(f, 2)}${g[3] ? both("، ", ", ") + both(...RELEASED[g[3]]) : ""}`;
     const best = sold.find((j) => M.unit[j] && !stale(j)), save = best !== undefined && M.unit[i] ? 1 - M.unit[best] / M.unit[i] : 0;
     const count = both(makers === 1 ? "شركة واحدة بتبيعه" : makers === 2 ? "شركتين بيبيعوه" : `${number(makers)} ${makers <= 10 ? "شركات" : "شركة"} بتبيعه`, `${makers} ${makers === 1 ? "company sells" : "companies sell"} it`);
     const slip = make("div", { class: `slip${level === 2 ? " stop" : level ? " care" : ""}` },
