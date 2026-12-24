@@ -1,0 +1,86 @@
+{
+ "names": 17787,
+ "learned from": 15754,
+ "tests": {
+  "Everyday Arabic spellings, by hand": {
+   "model": {
+    "asked": 191,
+    "in first 1": 0.9738,
+    "in first 5": 0.9948,
+    "in first 10": 0.9948
+   },
+   "nearest spelling on the list": {
+    "asked": 191,
+    "in first 1": 0.6335,
+    "in first 5": 0.7068,
+    "in first 10": 0.7382
+   },
+   "consonants, by rules": {
+    "asked": 191,
+    "in first 1": 0.5916,
+    "in first 5": 0.8272,
+    "in first 10": 0.8796
+   }
+  },
+  "Arabic as heard, names never seen": {
+   "model": {
+    "asked": 1000,
+    "in first 1": 0.983,
+    "in first 5": 1.0,
+    "in first 10": 1.0
+   },
+   "nearest spelling on the list": {
+    "asked": 1000,
+    "in first 1": 0.748,
+    "in first 5": 0.83,
+    "in first 10": 0.855
+   },
+   "consonants, by rules": {
+    "asked": 1000,
+    "in first 1": 0.765,
+    "in first 5": 0.932,
+    "in first 10": 0.956
+   }
+  },
+  "Arabic with a slip, names never seen": {
+   "model": {
+    "asked": 1000,
+    "in first 1": 0.919,
+    "in first 5": 0.983,
+    "in first 10": 0.988
+   },
+   "nearest spelling on the list": {
+    "asked": 1000,
+    "in first 1": 0.673,
+    "in first 5": 0.767,
+    "in first 10": 0.798
+   },
+   "consonants, by rules": {
+    "asked": 1000,
+    "in first 1": 0.62,
+    "in first 5": 0.812,
+    "in first 10": 0.861
+   }
+  },
+  "Latin with a slip, names never seen": {
+   "model": {
+    "asked": 1000,
+    "in first 1": 0.956,
+    "in first 5": 0.993,
+    "in first 10": 0.995
+   },
+   "nearest spelling on the list": {
+    "asked": 1000,
+    "in first 1": 0.956,
+    "in first 5": 0.991,
+    "in first 10": 0.995
+   },
+   "consonants, by rules": {
+    "asked": 1000,
+    "in first 1": 0.68,
+    "in first 5": 0.867,
+    "in first 10": 0.904
+   }
+  }
+ }
+}
