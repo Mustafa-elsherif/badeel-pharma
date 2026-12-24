@@ -1,28 +1,31 @@
 {
  "products": 25070,
- "compared": 11786,
+ "compared": 11692,
  "why not": {
   "not a medicine with a few named ingredients": 6960,
-  "no strength on the label": 2774,
+  "no strength on the label": 2367,
   "no composition listed": 2319,
-  "form not known": 648,
-  "one amount for several ingredients": 399,
+  "form not known": 683,
+  "the amount may be of the mineral or of its salt": 453,
+  "one amount for several ingredients": 355,
   "amounts listed in different orders": 160,
-  "amounts do not match the ingredients": 24
+  "no volume beside the strength": 39,
+  "amounts do not match the ingredients": 23,
+  "more than one could swallow, so probably a slip": 19
  },
- "groups": 4270,
- "groups with a choice": 1757,
+ "groups": 4210,
+ "groups with a choice": 1733,
  "care": {
   "2": 588,
-  "0": 2591,
-  "1": 1091
+  "0": 2527,
+  "1": 1095
  },
  "reasons": {
-  "clinic": 590,
+  "clinic": 591,
   "cancer": 312,
-  "biologic": 267,
+  "biologic": 273,
   "slow": 247,
-  "device": 88,
+  "device": 85,
   "controlled": 77,
   "seizures": 67,
   "narrow": 31
@@ -31,67 +34,67 @@
   "groups with three makers or more": 1038,
   "dearest over cheapest, half the groups above": 3.0,
   "one group in ten above": 6.9,
-  "middle price over cheapest, half the groups above": 1.54,
-  "dearest over cheapest, with prices that may be old": 3.29,
+  "middle price over cheapest, half the groups above": 1.55,
+  "dearest over cheapest, with prices that may be old": 3.28,
   "prices that may be old": 123
  },
  "gone by price": [
   {
    "above": 0,
    "to": 5,
-   "products": 405,
-   "gone": 0.2123
+   "products": 403,
+   "gone": 0.2134
   },
   {
    "above": 5,
    "to": 10,
-   "products": 1003,
-   "gone": 0.2094
+   "products": 987,
+   "gone": 0.2087
   },
   {
    "above": 10,
    "to": 20,
-   "products": 1460,
-   "gone": 0.1712
+   "products": 1454,
+   "gone": 0.1706
   },
   {
    "above": 20,
    "to": 40,
-   "products": 1993,
-   "gone": 0.1049
+   "products": 1979,
+   "gone": 0.1051
   },
   {
    "above": 40,
    "to": 80,
-   "products": 2247,
-   "gone": 0.0614
+   "products": 2217,
+   "gone": 0.0618
   },
   {
    "above": 80,
    "to": 160,
-   "products": 1895,
-   "gone": 0.038
+   "products": 1886,
+   "gone": 0.0382
   },
   {
    "above": 160,
    "to": 400,
-   "products": 1343,
-   "gone": 0.0313
+   "products": 1326,
+   "gone": 0.0324
   },
   {
    "above": 400,
    "to": 1000000000.0,
-   "products": 1295,
-   "gone": 0.0432
+   "products": 1282,
+   "gone": 0.0437
   }
  ],
- "medicines": 1272,
+ "medicines": 1270,
  "by number of makers": {
-  "1": 481,
-  "2": 193,
-  "3": 145,
+  "1": 480,
+  "2": 194,
+  "3": 144,
   "4": 85,
-  "5": 70,
+  "5": 69,
   "6 or more": 298
  },
  "failures": [
@@ -145,9 +148,11 @@
  ],
  "authority list": {
   "on the list": 96,
-  "found here in the same form": 79,
-  "with three makers or fewer": 72,
-  "with one maker or none": 49
+  "found here in the same form": 78,
+  "with three makers or fewer": 71,
+  "with one maker or none": 49,
+  "share of those": 0.628,
+  "the same share of other medicines": 0.545
  },
  "second makers": [
   {
@@ -165,9 +170,8 @@
     "NILOTINIB",
     "OMALIZUMAB",
     "PASIREOTIDE",
-    "PHENIRAMINE",
+    "PAZOPANIB",
     "PHOSPHOLIPIDS FROM SOYA-BEANS",
-    "PRAZOSIN",
     "RANIBIZUMAB",
     "RIBOCICLIB",
     "RILUZOLE",
@@ -176,6 +180,7 @@
     "SECUKINUMAB",
     "SIPONIMOD",
     "TIAPROFENIC ACID",
+    "TOLNAFTATE",
     "TRANYLCYPROMINE",
     "TRIFLUOPERAZINE",
     "UMECLIDINIUM+VILANTEROL",
@@ -193,14 +198,14 @@
    "no choice beats": 21,
    "by a simple rule": 28,
    "which": [
-    "DIMETINDENE",
+    "EFAVIRENZ",
     "EMEDASTINE",
     "ERENUMAB",
     "GLYCOPYRRONIUM+INDACATEROL+MOMETASONE",
     "INCLISIRAN",
     "INDACATEROL",
     "INDACATEROL+MOMETASONE",
-    "LIRAGLUTIDE",
+    "LENOGRASTIM",
     "NILOTINIB",
     "NILUTAMIDE",
     "OMALIZUMAB",
@@ -211,7 +216,6 @@
     "PERTUZUMAB",
     "PHENIRAMINE",
     "PHOSPHOLIPIDS FROM SOYA-BEANS",
-    "PONESIMOD",
     "PRAZOSIN",
     "PROCHLORPERAZINE",
     "PROTAMINE",
@@ -220,13 +224,14 @@
     "RIBOCICLIB",
     "RILUZOLE",
     "RIMEGEPANT",
+    "ROFECOXIB",
+    "ROPIVACAINE",
     "RUTIN",
     "SECUKINUMAB",
     "SEMAGLUTIDE",
     "SENNOSID",
     "SIPONIMOD",
     "SULCONAZOLE",
-    "TETRAZEPAM",
     "TIAPROFENIC ACID",
     "TOCILIZUMAB",
     "TOLNAFTATE",
@@ -253,7 +258,6 @@
    "no choice beats": 44,
    "by a simple rule": 50,
    "which": [
-    "ERENUMAB",
     "GLYCOPYRRONIUM+INDACATEROL+MOMETASONE",
     "INCLISIRAN",
     "INDACATEROL",
@@ -272,6 +276,7 @@
     "TIAPROFENIC ACID",
     "TRAZODONE",
     "TRIFLUOPERAZINE",
+    "UMECLIDINIUM+VILANTEROL",
     "VACCINE HEPATITIS A",
     "VACCINE INFLUENZA",
     "VALGANCICLOVIR",
@@ -287,16 +292,13 @@
    "no choice beats": 35,
    "by a simple rule": 47,
    "which": [
-    "DIMENHYDRINATE",
-    "DIMETINDENE",
-    "DOTHIEPIN",
+    "BENZTROPINE",
     "EMEDASTINE",
     "ERENUMAB",
     "GLYCOPYRRONIUM+INDACATEROL+MOMETASONE",
     "INCLISIRAN",
     "INDACATEROL",
     "INDACATEROL+MOMETASONE",
-    "LIRAGLUTIDE",
     "MAGNESIUM HYDROXIDE",
     "NILOTINIB",
     "NILUTAMIDE",
@@ -319,6 +321,7 @@
     "RUTIN",
     "SECUKINUMAB",
     "SEMAGLUTIDE",
+    "SENNOSID",
     "SIPONIMOD",
     "SULCONAZOLE",
     "TIAPROFENIC ACID",

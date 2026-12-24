@@ -13,8 +13,9 @@ from pathlib import Path
 
 from badeel import data
 from badeel.care import SPECIALIST, care
+from badeel.ingredients import comparable
 from badeel.market import Group, compare, load
-from badeel.supply import medicines, prescribed, shield, worst
+from badeel.supply import SOFT, medicines, prescribed, shield, worst
 
 ROOT = Path(__file__).resolve().parent.parent
 STEPS = (0, 5, 10, 20, 40, 80, 160, 400, 1e9)
@@ -69,10 +70,12 @@ def gone(groups: list[Group]) -> list[dict]:
 
 def listed(products) -> dict:
     """The Drug Authority's list of products whose equivalents it supports, beside this one."""
-    makers, known = defaultdict(set), set()
+    makers, known, medicine = defaultdict(set), set(), set()
     for p in products:
         key = "+".join(p.ingredients), {"infusion": "injection"}.get(p.family, p.family)
         known.add(key)
+        if comparable(p.ingredients) and p.drug_class and not SOFT.search(p.drug_class):
+            medicine.add(key)
         if p.sold:
             makers[key].add(p.maker)
     with (ROOT / "reference" / "eda_support_2026q3.csv").open(encoding="utf-8") as f:
@@ -81,11 +84,14 @@ def listed(products) -> dict:
             for r in csv.DictReader(f)
         ]
     here = [len(makers.get(k, ())) for k in asked if k in known]
+    rest = [len(makers.get(k, ())) for k in medicine - set(asked)]
     return {
         "on the list": len(asked),
         "found here in the same form": len(here),
         "with three makers or fewer": sum(n <= 3 for n in here),
         "with one maker or none": sum(n <= 1 for n in here),
+        "share of those": round(sum(n <= 1 for n in here) / len(here), 3),
+        "the same share of other medicines": round(sum(n <= 1 for n in rest) / len(rest), 3),
     }
 
 
