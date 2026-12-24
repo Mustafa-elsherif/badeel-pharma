@@ -36,6 +36,7 @@ KEEP = {  # the salt or ester matters here
     *("TENOFOVIR", "ERYTHROMYCIN", "MAGNESIUM", "CALCIUM", "ZINC", "FERROUS", "FERRIC", "IRON"),
     *("POTASSIUM", "SODIUM", "CHROMIUM", "COPPER", "MANGANESE", "LITHIUM", "ALUMINIUM", "BISMUTH"),
     *("STRONTIUM", "BARIUM", "SELENIUM", "PREDNISOLONE", "BECLOMETHASONE", "CLINDAMYCIN"),
+    *("PENICILLIN G", "FLUPENTIXOL"),  # benzathine and procaine penicillin last for days
 }
 SAME = {  # as written: the name used here
     "PARACETAMOL(ACETAMINOPHEN)": "PARACETAMOL",

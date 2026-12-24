@@ -8,6 +8,7 @@ ingredients keeps a product on its own.
 from __future__ import annotations
 
 import csv
+import re
 import statistics
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -27,9 +28,21 @@ FAMILY = {  # forms that a pharmacist would treat as the same kind of thing
     "syrup": "oral liquid",
     "oral solution": "oral liquid",
 }
-UNKNOWN = {"", "powder", "spray", "shampoo", "lotion", "mouth wash"}
-BY_VOLUME = {"oral liquid", "oral drops", "eye drops", "ear drops", "nasal", "infusion"}
-TOPICAL = {"cream", "ointment", "gel", "eye ointment"}
+UNKNOWN = {"", "powder", "spray", "shampoo", "lotion", "mouth wash", "solution", "dialysis"}
+LIQUID = {"oral liquid", "oral drops", "eye drops", "ear drops", "skin solution", "nebulizer"}
+BY_VOLUME = LIQUID - {"nebulizer"} | {"nasal", "infusion", "irrigation"}
+TOPICAL = {"cream", "ointment", "gel", "eye ointment", "mouth gel"}
+MINERAL = {
+    "CALCIUM",
+    "IRON",
+    "ZINC",
+    "MAGNESIUM",
+    "POTASSIUM",
+    "COPPER",
+    "CHROMIUM",
+    "SELENIUM",
+} | {*("MANGANESE", "IODINE")}
+MOST = {"tablet": 5000, "capsule": 5000, "suppository": 5000, "vaginal": 5000, "sachet": 40_000}
 OLD = 0.3  # a price under this share of the group's middle price is probably out of date
 
 
@@ -54,7 +67,19 @@ class Product:
 
     @property
     def sold(self) -> bool:
+        """Anyone can buy it."""
         return self.label.status == "sold"
+
+    @property
+    def made(self) -> bool:
+        """It reaches patients, in pharmacies or in hospitals."""
+        return self.label.status in ("sold", "hospitals only")
+
+    def fits(self, other: Product) -> bool:
+        """Two injections of the same thing are no match when one is for the vein only and the
+        other for the muscle only."""
+        mine, theirs = self.label.routes, other.label.routes
+        return not mine or not theirs or bool(mine & theirs)
 
     @property
     def unit_price(self) -> float | None:
@@ -67,7 +92,11 @@ class Product:
             return self.price / total if total else None
         if self.label.count:
             return self.price / self.label.count
-        return self.price if self.family == "injection" else None
+        return self.price if self.family in ("injection", "nebulizer") else None
+
+    @property
+    def micro(self) -> bool:
+        return bool(re.search(r"MCG|\bUG\b", self.name.upper()))
 
 
 @dataclass
@@ -84,7 +113,12 @@ class Group:
 
     @property
     def makers(self) -> set[str]:
-        return {p.maker for p in self.sold}
+        return {p.maker for p in self.products if p.made}
+
+    @property
+    def micro(self) -> bool:
+        """Most boxes print this strength in micrograms."""
+        return 2 * sum(p.micro for p in self.products) > len(self.products)
 
     @property
     def old_prices(self) -> set[int]:
@@ -130,7 +164,9 @@ def _amounts(p: Product) -> tuple | None:
     if not label.strength:
         return None
     parts = label.strength
-    if p.family == "injection" and label.per and label.per[1] == "ml":
+    if p.family == "injection" and parts[0][1] == "%" and label.size:
+        return tuple((round(v, 4), k, f"in {label.size[0]:g} ml") for v, k in parts)
+    if p.family in ("injection", "nebulizer") and label.per and label.per[1] == "ml":
         # what is in one vial matters, not only how concentrated it is
         volume = label.per[0] if label.per[0] != 1 else label.size and label.size[0]
         if volume:
@@ -182,6 +218,8 @@ def compare(products: list[Product]) -> list[Group]:
             p.why_not = "not a medicine with a few named ingredients"
         elif p.family in UNKNOWN:
             p.why_not = "form not known"
+        elif MINERAL & set(p.ingredients):
+            p.why_not = "the amount may be of the mineral or of its salt"
     totals = _totals(medicines)
     orders = defaultdict(Counter)
     for p in medicines:
@@ -191,6 +229,10 @@ def compare(products: list[Product]) -> list[Group]:
         n = len(p.ingredients)
         if s is None:
             p.why_not = "no strength on the label"
+        elif p.family in LIQUID and not s[0][2] and s[0][1] != "%":
+            p.why_not = "no volume beside the strength"
+        elif any(k == "mg" and v > MOST.get(p.family, 1e9) for v, k, _ in s):
+            p.why_not = "more than one could swallow, so probably a slip"
         elif len(s) == n:
             p.strength = s
             if n > 1:
