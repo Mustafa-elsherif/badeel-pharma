@@ -1,0 +1,17 @@
+{
+  "name": "بديل · Badeel",
+  "short_name": "بديل",
+  "description": "Medicines sold in Egypt with the same active ingredient, strength and form",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dcc6a2",
+  "theme_color": "#3a2d24",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
