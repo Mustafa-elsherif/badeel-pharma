@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "badeel-pharma"
+version = "0.1.0"
+description = "Finds medicines sold in Egypt with the same active ingredient, strength and form"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Mustafa ElSherif" }]
+keywords = ["medicines", "generics", "egypt", "arabic", "search", "robust-optimization"]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+train = ["torch>=2.4", "rapidfuzz>=3"]
+
+[project.urls]
+Homepage = "https://mustafa-elsherif.github.io/badeel-pharma/"
+Source = "https://github.com/Mustafa-elsherif/badeel-pharma"
+
+[project.scripts]
+badeel = "badeel.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/badeel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+per-file-ignores = { "tests/*" = ["S101", "S310", "S311", "S603", "S607"], "src/badeel/spell.py" = ["S311"], "scripts/*" = ["S311"] }
