@@ -29,9 +29,11 @@
  },
  "prices": {
   "groups with three makers or more": 1038,
-  "dearest over cheapest, half the groups above": 3.29,
-  "one group in ten above": 7.7,
-  "middle price over cheapest, half the groups above": 1.6
+  "dearest over cheapest, half the groups above": 3.0,
+  "one group in ten above": 6.9,
+  "middle price over cheapest, half the groups above": 1.54,
+  "dearest over cheapest, with prices that may be old": 3.29,
+  "prices that may be old": 123
  },
  "gone by price": [
   {

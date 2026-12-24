@@ -22,20 +22,28 @@ STEPS = (0, 5, 10, 20, 40, 80, 160, 400, 1e9)
 
 def spreads(groups: list[Group]) -> dict:
     """How many times the cheapest the dearest costs, a tablet, in groups anyone can compare."""
-    out = []
+    all_prices, likely = [], []
     for g in groups:
         level, _ = care(g.ingredients, g.family, g.release, g.products[0].drug_class)
-        prices = [p.unit_price for p in g.sold if p.unit_price]
-        if level < SPECIALIST and len(g.makers) >= 3 and len(prices) >= 3:
-            out.append((max(prices) / min(prices), statistics.median(prices) / min(prices)))
-    top = sorted(a for a, _ in out)
+        priced = [p for p in g.sold if p.unit_price]
+        if level == SPECIALIST or len(g.makers) < 3 or len(priced) < 3:
+            continue
+        old = g.old_prices
+        now = [p.unit_price for p in priced if p.row not in old]
+        likely.append((max(now) / min(now), statistics.median(now) / min(now)))
+        all_prices.append(max(p.unit_price for p in priced) / min(p.unit_price for p in priced))
+    top = sorted(a for a, _ in likely)
     return {
-        "groups with three makers or more": len(out),
+        "groups with three makers or more": len(likely),
         "dearest over cheapest, half the groups above": round(statistics.median(top), 2),
         "one group in ten above": round(top[int(0.9 * len(top))], 1),
         "middle price over cheapest, half the groups above": round(
-            statistics.median(b for _, b in out), 2
+            statistics.median(b for _, b in likely), 2
         ),
+        "dearest over cheapest, with prices that may be old": round(
+            statistics.median(all_prices), 2
+        ),
+        "prices that may be old": sum(len(g.old_prices) for g in groups),
     }
 
 
