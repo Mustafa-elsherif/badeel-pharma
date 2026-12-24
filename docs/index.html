@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3a2d24">
+<meta name="description" content="Badeel finds medicines sold in Egypt with the same active ingredient, strength and form, and what each costs a tablet. It works without a connection, and nothing you type leaves the phone.">
+<title>بديل: نفس المادة الفعالة، بسعر تاني</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ask"><span lang="ar">إلى البحث</span><span lang="en">Skip to search</span></a>
+<header class="street">
+  <img src="photos/anwar.webp" srcset="photos/anwar-small.webp 900w, photos/anwar.webp 1920w" sizes="100vw" width="1920" height="886" fetchpriority="high"
+    alt="An old pharmacy on a Cairo street: worn plaster, wooden windows full of medicine boxes, and صيدلية, pharmacy, in dark metal letters">
+  <nav>
+    <button id="lang" type="button">English</button>
+    <a href="https://github.com/Mustafa-elsherif/badeel-pharma"><span lang="ar">الكود</span><span lang="en">Code</span></a>
+  </nav>
+  <div class="fascia">
+    <h1><span class="ar">بديل</span><span class="la" dir="ltr">BADEEL</span></h1>
+    <p><span lang="ar">الدواء ناقص أو غالي؟ شوف إيه اللي فيه نفس المادة الفعالة، بنفس التركيز والشكل.</span><span lang="en">Is the medicine missing, or too dear? See what has the same active ingredient, strength and form.</span></p>
+  </div>
+</header>
+
+<main>
+<section class="window" id="ask" aria-labelledby="ask-label">
+  <div class="counter">
+    <label id="ask-label" for="q"><span lang="ar">اسم الدواء، زي ما بتقوله</span><span lang="en">The medicine’s name, however you say it</span></label>
+    <div class="field">
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" disabled>
+      <span class="lamp" id="lamp" role="status"><span lang="ar">بنفتح…</span><span lang="en">Opening…</span></span>
+    </div>
+    <ul id="found" role="listbox" hidden></ul>
+    <p class="tries" id="tries"></p>
+  </div>
+  <div class="glass" id="glass" aria-live="polite"></div>
+</section>
+
+<section class="note">
+  <h2><span lang="ar">قبل ما تغيّر</span><span lang="en">Before you change</span></h2>
+  <p><span lang="ar">بديل بيقرأ المكتوب على العلبة، ومش بيعرف حالتك. الكلمة الأخيرة للصيدلي أو الطبيب، خصوصًا مع الحوامل والأطفال وأمراض الكلى والكبد والأدوية التانية اللي بتاخدها.</span><span lang="en">Badeel reads what is written on the box. It does not know you. The pharmacist or doctor has the last word, above all in pregnancy, for children, with kidney or liver disease, or beside other medicines.</span></p>
+  <p><span lang="ar">الأسعار وحالة التوفر من قائمة يونيو ٢٠٢٦، وممكن تكون اتغيّرت.</span><span lang="en">Prices and availability are from a list dated June 2026 and may have changed.</span></p>
+  <p class="official"><span lang="ar">لو دواء مش لاقيه خالص: <a href="tel:15301">الخط الساخن لهيئة الدواء 15301</a></span><span lang="en">If you cannot find a medicine anywhere: <a href="tel:15301">Egyptian Drug Authority hotline, 15301</a></span></p>
+</section>
+
+<section class="ledger" aria-labelledby="market-title">
+  <h2 id="market-title"><span lang="ar">دفتر السوق</span><span lang="en">The market’s ledger</span></h2>
+  <div class="pages">
+    <article>
+      <h3 id="price-title"></h3>
+      <p id="price-text"></p>
+      <div id="price-chart" class="chart"></div>
+    </article>
+    <article>
+      <h3 id="gone-title"></h3>
+      <p id="gone-text"></p>
+      <div id="gone-chart" class="chart"></div>
+    </article>
+    <article>
+      <h3 id="maker-title"></h3>
+      <p id="maker-text"></p>
+      <div id="maker-chart" class="chart"></div>
+    </article>
+    <article>
+      <h3 id="shield-title"></h3>
+      <p id="shield-text"></p>
+      <div id="shield-chart" class="chart"></div>
+    </article>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-title">
+  <figure><img src="photos/druggist.webp" width="700" height="1013" loading="lazy" alt="A nineteenth-century Cairo street: a barber with his basin, and behind him a shop with brass scales">
+    <figcaption><span lang="ar">القاهرة في القرن التاسع عشر. الحلاق كان بيعالج، والميزان ورا كان ميزان العطار.</span><span lang="en">Cairo in the nineteenth century. The barber treated the sick, and the scales behind him weighed the remedies.</span></figcaption></figure>
+  <div>
+    <h2 id="how-title"><span lang="ar">بيشتغل إزاي</span><span lang="en">How it works</span></h2>
+    <h3><span lang="ar">بيسمعك</span><span lang="en">It hears you</span></h3>
+    <p id="how-search"></p>
+    <h3><span lang="ar">بيقرأ العلبة</span><span lang="en">It reads the box</span></h3>
+    <p><span lang="ar">اسم الدواء في مصر فيه كل حاجة تقريبًا: التركيز والشكل وعدد الأقراص وهل هو متوفر. بديل بيفصلهم، وبيوحّد أسماء المواد الفعالة، ولو حاجة واحدة ناقصة بيقول «مش متأكد» ومش بيخمّن.</span><span lang="en">An Egyptian trade name holds nearly everything: strength, form, number of tablets, whether it is available. Badeel takes it apart and gives each active ingredient one name. If one thing is missing it says it is not sure, and does not guess.</span></p>
+    <h3><span lang="ar">بيعرف امتى يسكت</span><span lang="en">It knows when to stay silent</span></h3>
+    <p id="how-care"></p>
+    <p><a href="https://github.com/Mustafa-elsherif/badeel-pharma/blob/main/docs/safety.md"><span lang="ar">قواعد الأمان ومصادرها</span><span lang="en">The safety rules and where they come from</span></a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><span lang="ar"><b>اللي بتكتبه بيفضل عندك.</b> الصفحة كلها جوه تليفونك، بتشتغل من غير نت، ومش بتبعت ولا كلمة لأي حد.</span><span lang="en"><b>What you type stays with you.</b> The whole page lives in your phone, works without a connection, and sends nothing to anyone.</span></p>
+  <p id="install" hidden><button type="button" id="install-button"><span lang="ar">ثبّته على التليفون</span><span lang="en">Install it on this phone</span></button></p>
+  <p><span lang="ar">الأدوية من <a href="https://github.com/karem505/egyptian-drug-database">قاعدة بيانات الأدوية المصرية</a> (CC0). بديل مشروع مستقل، مش تابع لهيئة الدواء ولا لأي شركة.</span><span lang="en">Medicines from the <a href="https://github.com/karem505/egyptian-drug-database">Egyptian Drug Database</a> (CC0). Badeel is independent of the Drug Authority and of every company.</span></p>
+  <p><span lang="ar">الصور:</span><span lang="en">Photographs:</span> <a href="https://commons.wikimedia.org/wiki/File:Pharmacy_Anwar.jpg"><span lang="ar">صيدلية الأنوار، القاهرة</span><span lang="en">Anwar Pharmacy, Cairo</span></a>, 𐰇𐱅𐰚𐰤, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:A_satisfied_customer_stands_by_a_drug_store_on_a_street_in_C_Wellcome_V0019265.jpg">Amedeo Preziosi</a>, Wellcome Collection, <span lang="ar">ملكية عامة</span><span lang="en">public domain</span>.</p>
+  <p><span lang="ar">مصطفى الشريف، ٢٠٢٦. الكود برخصة MIT.</span><span lang="en">Mustafa ElSherif, 2026. Code under the MIT licence.</span></p>
+</footer>
+<script src="search.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
