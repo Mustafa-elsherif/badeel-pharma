@@ -1,0 +1,68 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ".[dev,mcp]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install playwright==1.56.0 && playwright install --with-deps chromium
+      - name: Search, read the warnings, then again with the network off
+        run: python tests/browser_smoke.py
+
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install ".[dev]"
+      - name: Work out every published market figure again from the source list
+        run: |
+          python scripts/measure.py
+          git diff --exit-code docs/results.json
+      - name: Write the page's data again, and expect the same files
+        run: |
+          python scripts/export_page.py
+          git diff --exit-code --stat docs/data/market.json
+      - name: Ask it something
+        run: |
+          badeel find "اوجمنتين" | head -1 | grep -q '^AUGMENTIN:'
+          badeel like "GLIVEC 400 MG 30 F.C.TABS." | grep -q 'only the treating doctor decides'
