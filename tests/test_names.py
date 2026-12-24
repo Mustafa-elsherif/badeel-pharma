@@ -29,6 +29,37 @@ LABELS = [  # name, brand, strength, per, form, release, count, status
     ("KETODERM 2% TOP. CREAM 20 GM", "KETODERM", ((2, "%"),), None, "cream", "", None, "sold"),
     ("COSOPT EYE DROPS 5 ML", "COSOPT", (), None, "eye drops", "", None, "sold"),
     ("FUTHALM 1% EYE SUSP. DROP 5 ML", "FUTHALM", ((1, "%"),), None, "eye drops", "", None, "sold"),
+    # read wrongly at first, and found by reading two hundred random pairs of matched products
+    ("GATIGRAND 0.3% EYE DPS. 5 ML", "GATIGRAND", ((0.3, "%"),), None)
+    + ("eye drops", "", None, "sold"),
+    ("PANAVIDONE 10% TOP. ANTISEPTIC SOLN. 200 ML", "PANAVIDONE", ((10, "%"),), None)
+    + ("skin solution", "", None, "sold"),
+    ("FUNGIBACID 28% NAIL SOLN. 5 ML", "FUNGIBACID", ((28, "%"),), None)
+    + ("skin solution", "", None, "sold"),
+    ("VENTOLIN 0.5% RESPIRATOR SOLUTION 20 ML", "VENTOLIN", ((0.5, "%"),), None)
+    + ("nebulizer", "", None, "sold"),
+    ("PULMICORT 0.25MG/ML 20 NEBULIZER VIAL SUSP.", "PULMICORT", ((0.25, "mg"),), (1, "ml"))
+    + ("nebulizer", "", 20, "sold"),
+    ("EPI-DINITRA 5 MG 30 SUBLINGUAL TAB.", "EPI-DINITRA", ((5, "mg"),), None)
+    + ("tablet", "under the tongue", 30, "sold"),
+    ("DAKTARIN 2% ORAL GEL 40 GM", "DAKTARIN", ((2, "%"),), None, "mouth gel", "", None, "sold"),
+    ("VENCLEXTA 10 50 100 MG 42 TABS.", "VENCLEXTA", (), None, "tablet", "", 42, "sold"),
+    ("KAYAN D 400 IU PER DROP 10 ML", "KAYAN D", ((400, "iu"),), (1, "drop"))
+    + ("oral drops", "", None, "sold"),
+    ("HYGI-TADINE 0.5 MG / ML SYRUP 120 ML", "HYGI-TADINE", ((0.5, "mg"),), (1, "ml"))
+    + ("syrup", "", None, "sold"),
+    ("SOLUPEN 1000 000 IU VIAL (N/A)", "SOLUPEN", ((1000000, "iu"),), None)
+    + ("vial", "", None, "not available"),
+    ("EPREX 10  000 I.U./ML 6 PREFILLED SYRINGES", "EPREX", ((10000, "iu"),), (1, "ml"))
+    + ("syringe", "", 6, "sold"),
+    ("REMINYL16MG 7 PROLON. REL. CAPS.", "REMINYL", ((16, "mg"),), None)
+    + ("capsule", "modified", 7, "sold"),
+    ("NOVOMIX 30 100 I.U./ML 5 FLEXPEN", "NOVOMIX 30", ((100, "iu"),), (1, "ml"))
+    + ("pen", "", None, "sold"),
+    ("DIVIDO 75MG 30 DUAL RELEASE CAPS.", "DIVIDO", ((75, "mg"),), None)
+    + ("capsule", "modified", 30, "sold"),
+    ("MISOTAC 200 MCG 20 TABS.(HOSPITALS ONLY)", "MISOTAC", ((0.2, "mg"),), None)
+    + ("tablet", "", 20, "hospitals only"),
 ]  # fmt: skip
 
 
@@ -56,3 +87,24 @@ def test_thousands_and_decimals_are_told_apart():
 def test_an_empty_or_strange_name_is_not_an_error():
     for name in ("", "KNEE BRACE", "((((", "10", "٣٠ قرص"):
         read(name)
+
+
+def test_how_a_tablet_is_taken():
+    assert read("SINGULAIR 4 MG PAED. 14 CHEW. TABS.").how == "chewed"
+    assert read("EPICOPRED 5 MG 30 ORODISPERSIBLE TABS.").how == "melts"
+    assert read("NEW-CLAV 1 GM 10 DISP. TABS.").how == "in water"
+    assert read("SETRONOMET 8 MG 10 ORAL DIS. TABS.").how == "melts"
+    assert read("CONCOR 5 MG 30 F.C. TABS.").how == ""
+
+
+def test_where_an_injection_goes():
+    assert read("CEFAXONE 250MG I.M.VIAL.").routes == {"muscle"}
+    assert read("CEFTRIAXONE-EVA 250 MG I.V. VIAL").routes == {"vein"}
+    assert read("CLAFORAN 500 MG I.M/I.V. VIAL").routes == {"muscle", "vein"}
+    assert read("CEFTRIAXONE 1 GM VIAL").routes == set()
+    assert read("X 5MG 20 S.C. TABS.").routes == set(), "sugar coated, not under the skin"
+
+
+def test_no_strength_is_ever_zero():
+    assert read("PROCAINE PENICILLIN 400 000I.U (I.M.)VIAL B.P.2001").strength == ((400000, "iu"),)
+    assert read("X 0 MG 20 TABS.").strength == ()
