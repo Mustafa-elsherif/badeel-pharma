@@ -80,6 +80,8 @@ Three tools, all read-only: `find_medicine`, `alternatives` and `supply_risk`.
 
 ## How it works
 
+![How it works. Reads the box: Brand, strengths, form, pack and status are taken apart (What is missing stays missing). Joins ingredients: By lists that a person read, never by likeness. Hears the name: 83,000 weights place what was typed beside brands that sound like it. Shows the same: Same ingredient, strength and form, with the price of one tablet.](docs/diagrams/how-it-works.webp)
+
 1. **It reads the box.** `VOKANAMET 150MG/1000MG 60 F.C. TABS. (N/A)` is taken apart into brand, strengths,
    form, pack and status. What is missing stays missing.
 2. **It matches only what matches in everything.** Ingredients are joined by lists that a person read, never
