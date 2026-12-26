@@ -60,7 +60,8 @@ of the photos, `tests/photos/flagyl.jpg`, unchanged, and the words that were rea
 [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), © PaddlePaddle Authors, Apache 2.0, in the ONNX form published by
 [RapidOCR](https://github.com/RapidAI/RapidOCR), Apache 2.0. They were changed here: weights are stored in 16 bits, and
 the last layer keeps only Latin letters, digits and signs ([`shrink_reader.py`](../scripts/shrink_reader.py)).
-`ort*` is [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1, © Microsoft Corporation, MIT, unchanged.
+`ort*` is [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1, © Microsoft Corporation, MIT, unchanged but for being
+compressed.
 Both licences are in `docs/reader/licences/`.
 
 ## Fonts

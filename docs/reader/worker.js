@@ -13,9 +13,16 @@ const bytes = async (name) => {
   if (!r.ok) throw new Error(name);
   return new Uint8Array(await r.arrayBuffer());
 };
+/* The runtime is kept compressed, so that opening the reader costs about 10 MB and not 21. */
+async function runtime() {
+  const kept = await bytes("ort-wasm-simd-threaded.wasm.gz");
+  if (kept[0] !== 0x1f || kept[1] !== 0x8b) return kept; // the browser has already opened it
+  return new Uint8Array(await new Response(new Blob([kept]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+}
 function open() {
   ready ||= (async () => {
-    const [find, read, letters] = await Promise.all([bytes("find.onnx"), bytes("read.onnx"), bytes("letters.txt")]);
+    const [wasm, find, read, letters] = await Promise.all([runtime(), bytes("find.onnx"), bytes("read.onnx"), bytes("letters.txt")]);
+    ort.env.wasm.wasmBinary = wasm;
     const as = { executionProviders: ["wasm"] };
     return { find: await ort.InferenceSession.create(find, as), read: await ort.InferenceSession.create(read, as), letters: new TextDecoder().decode(letters) };
   })();

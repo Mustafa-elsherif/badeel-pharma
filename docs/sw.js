@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
     const box = await caches.open(NAME);
     const kept = await box.match(e.request, { ignoreSearch: true });
     // the parts that read a photo are large and are fetched once, the first time a box is photographed
-    if (kept && /\.(onnx|wasm)$/.test(url.pathname)) return kept;
+    if (kept && /\.(onnx|gz)$/.test(url.pathname)) return kept;
     const fresh = fetch(e.request).then((r) => { if (r.ok) box.put(e.request, r.clone()); return r; });
     if (!kept) return fresh;
     e.waitUntil(fresh.catch(() => {}));
