@@ -66,13 +66,13 @@ was typed. *Consonants* turns both scripts into one set of consonants and compar
 
 ## Prices
 
-In 1,038 groups with three companies or more that a pharmacist may offer or a doctor may approve, tablet for tablet:
+In 1,035 groups with three companies or more that a pharmacist may offer or a doctor may approve, tablet for tablet:
 
 | | |
 |---|---:|
 | Dearest over cheapest, middle group | 3.0× |
 | The same, one group in ten is above | 6.9× |
-| Middle price over cheapest, middle group | 1.55× |
+| Middle price over cheapest, middle group | 1.56× |
 | Dearest over cheapest, counting prices that are probably old | 3.3× |
 
 Leaving out 123 prices that are probably out of date lowers the gap from 3.3 to 3.0. Others that are old but not so

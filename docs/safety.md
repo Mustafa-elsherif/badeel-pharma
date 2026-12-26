@@ -29,8 +29,12 @@ the other says muscle only.
 | | What the page does | Medicines |
 |---|---|---|
 | **Only the treating doctor decides** | Names no alternative, only how many companies sell it | Cancer medicines, transplant medicines, clozapine, liposomal amphotericin, insulins, heparins, vaccines, antibodies and other biological medicines, iron given by injection |
-| **Ask the doctor first** | Shows alternatives with the reason to ask, and never urges a saving | Epilepsy medicines, narrow-margin medicines, controlled medicines, slow-release products, mesalazine, inhalers, patches, pens, other injections |
+| **Ask the doctor first** | Shows alternatives with the reason to ask, and never urges a saving | Epilepsy medicines, narrow-margin medicines, medicines that a specialist starts and follows (HIV, hepatitis, multiple sclerosis, pulmonary hypertension, JAK inhibitors, isotretinoin), controlled medicines, slow-release products, mesalazine, inhalers, patches, pens, other injections |
 | **A pharmacist can offer it** | Shows alternatives, cheapest first | Everything else |
+
+The list does not always give a medicine's class, so a class alone is not trusted. On 26 December 2026 every one of
+the 1,150 ingredient names below the strictest level was read, and cancer and transplant medicines that had slipped
+through, such as abiraterone, gefitinib and azathioprine, were moved up to it: 64 more groups now show no alternative.
 
 The rules are in [`care.py`](../src/badeel/care.py), and when two apply the stricter wins. They follow:
 

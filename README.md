@@ -24,7 +24,7 @@ device.
 
 ## What it found
 
-* **The same tablet often costs three times as much.** In half of the 1,038 groups with three companies or
+* **The same tablet often costs three times as much.** In half of the 1,035 groups with three companies or
   more, the dearest product costs at least 3.0 times the cheapest, tablet for tablet. One group in ten is
   above 6.9 times.
 * **One company stands behind 480 of 1,270 prescribed medicines.** If the five most critical companies
