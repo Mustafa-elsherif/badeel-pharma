@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (2026-12-26)
+
+Photograph the box.
+
+* The page reads the box from a photo, at any angle, inside the phone and without a connection after the first time. It
+  offers up to three products and the person picks one.
+* On 120 photos from two phones kept for the test, the right medicine and strength came first in 118. It covers ten
+  medicines, and [the evaluation](docs/evaluation.md) says why the figure flatters it.
+* When the name is not clear, or the medicine is not on the list, it offers nothing.
+
 ## 0.1.1 (2026-12-26)
 
 Stricter rules on when to stay silent. If you use 0.1.0, update.

@@ -47,6 +47,22 @@ and forms in the Egyptian Drug Authority's tenth list of products whose equivale
 The page's colours, letters and shelves come from the first one. The boxes on the shelves are drawings:
 the real packs look different.
 
+## Photos of boxes
+
+Esraa Abdelmaksoud, Ahmed Gadallah and Ahmed Asad, *Mobile-Captured Pharmaceutical Medication Packages*, Mendeley Data,
+2022, [doi:10.17632/bjy2svvmn8.1](https://doi.org/10.17632/bjy2svvmn8.1), CC BY 4.0. Ten of its products were used, in
+the 640-pixel copies kept by [MedScan Vision](https://github.com/ENGINEER045/MedScan-Vision-AI). This repository has one
+of the photos, `tests/photos/flagyl.jpg`, unchanged, and the words that were read on the others.
+
+## The reader
+
+`docs/reader/find.onnx` and `read.onnx` are PP-OCRv3 models from
+[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), © PaddlePaddle Authors, Apache 2.0, in the ONNX form published by
+[RapidOCR](https://github.com/RapidAI/RapidOCR), Apache 2.0. They were changed here: weights are stored in 16 bits, and
+the last layer keeps only Latin letters, digits and signs ([`shrink_reader.py`](../scripts/shrink_reader.py)).
+`ort*` is [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1, © Microsoft Corporation, MIT, unchanged.
+Both licences are in `docs/reader/licences/`.
+
 ## Fonts
 
 Reem Kufi, Alexandria and Rokkitt, all under the SIL Open Font Licence, cut down to the letters used.

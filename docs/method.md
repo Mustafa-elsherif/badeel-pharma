@@ -70,7 +70,28 @@ confuses are put in the same batch.
 The weights are stored as single bytes, 83 kB in all. The same network runs in NumPy and in plain
 JavaScript, and a test checks that both give the same numbers and the same order.
 
-## 6. What if a company stops
+## 6. Reading a photo of the box
+
+The camera button gives the photo to a worker inside the page
+([`worker.js`](reader/worker.js)):
+
+1. **Where the writing is.** A network marks the pixels that belong to text. Joined marks become strips, each the
+   smallest rectangle that holds them, at whatever angle the box lies.
+2. **What it says.** Each strip is turned level and a second network reads it as a line of letters. The three
+   largest strips are read both ways round, and the way that makes sense is tried first for the rest. Egyptian boxes
+   often have the price and date stamped upside down, so a line that reads badly is turned and read again.
+3. **Which product it is** ([`match.js`](reader/match.js)). The brand must be there, nearly letter for letter, in large
+   print. A slip between O and 0 costs less than one between O and T. The ingredient, strength, count and form then
+   choose between that brand's products, and a word such as XR or RETARD on only one side counts against it.
+4. **Silence.** If no brand is clear enough, it says so. Otherwise it offers up to three boxes, and the person picks.
+
+The two networks are from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (PP-OCRv3, Apache 2.0). They were made
+for Chinese. Only the 95 Latin letters, digits and signs of the last layer are kept here, and weights are stored in half
+the bytes, which takes them from 13.1 MB to 5.8 MB. They run in
+[ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). The page fetches all of this only when a box is
+first photographed, then keeps it.
+
+## 7. What if a company stops
 
 A medicine is lost when every company making it stops. Which *k* companies would take the most
 medicines with them? That is a maximum-coverage problem, solved exactly as an integer program

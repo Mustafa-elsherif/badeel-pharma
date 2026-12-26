@@ -52,6 +52,14 @@ The rules are in [`care.py`](../src/badeel/care.py), and when two apply the stri
 Badeel is stricter than these sources in places. That is on purpose: a warning too many costs a
 question, and a warning too few can cost more.
 
+## When it reads a photo
+
+* It never chooses for the person. It shows up to three boxes with their full names and asks which one it is.
+* The rules above come after that choice, and are the same as for a typed name.
+* If the name is not clear it offers nothing. It does not fall back on the ingredient in small print, which would lead to
+  another company's box.
+* The photo is read in the phone. It is not sent, stored or logged.
+
 ## What it cannot know
 
 * **You.** Allergies, pregnancy, age, kidneys, liver and other medicines are not on the label.

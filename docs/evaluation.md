@@ -64,6 +64,34 @@ was typed. *Consonants* turns both scripts into one set of consonants and compar
 * The person who wrote the everyday spellings also wrote the rules for practice spellings. Strangers' spellings
   would be a harder test.
 
+## Does it read the box?
+
+The test uses 260 photos of ten boxes sold in Egypt, taken at random angles with six phones: some in poor light, some
+with flash, some upside down. They come from an
+[open set](https://doi.org/10.17632/bjy2svvmn8.1) and are at most 640 pixels wide, far below what a phone gives. All
+ten medicines are on the list, and each photo is compared with one exact product, strength and count included.
+
+The reader was built on four phones. The other two were kept for the test.
+
+| | Photos | Right box first | Right box offered | Said nothing | Wrong medicine first |
+|:--|--:|--:|--:|--:|--:|
+| Four phones used while building | 140 | 140 | 140 | 0 | 0 |
+| Two phones kept for the test | 120 | 118 | 119 | 1 | 0 |
+
+**These figures flatter it.** Before anything was changed because of the two phones, it had 114 right and 4 wrong on
+them. All four were one box with a crease through the name, read as GLUCOPH and AGE. A rule for names cut short by a
+crease was added after seeing that, so the 118 is no longer a blind result. And ten boxes, however many times they are photographed, are only
+ten boxes.
+
+**A medicine that is not on the list** is the dangerous case, since something else could be offered in its place. Each of
+the ten was taken off the list in turn. At first a product with the same ingredient was often offered. The brand now has
+to be clear in large print, and nothing was offered for any of the 260 photos. That limit was also set on these photos.
+
+Reading takes about 2 seconds a photo on a laptop. Phones have not been timed yet.
+
+`node scripts/measure_reader.js` works the table out again from the lines that were read, in
+`tests/box_lines.json`.
+
 ## Prices
 
 In 1,035 groups with three companies or more that a pharmacist may offer or a doctor may approve, tablet for tablet:

@@ -11,11 +11,11 @@
 ![The front of the Anwar Pharmacy in Cairo, with worn plaster and wooden windows full of medicine boxes, above the name Badeel](docs/images/top.webp)
 
 Badeel covers 25,070 products sold in Egypt. Type a name the way you would say it, in Arabic or Latin
-letters, pick the exact box, and it shows what else holds the same thing and what one tablet of each costs.
+letters, or photograph the box, pick the exact one, and it shows what else holds the same thing and what one tablet of each costs.
 When a change is not a free choice, it says so and why.
 
-It lives in the phone. After the first visit it works with no connection, and nothing typed leaves the
-device.
+It lives in the phone. After the first visit it works with no connection, and nothing typed or
+photographed leaves the device.
 
 > Badeel reads labels. It does not know the patient, and no health authority has reviewed it. The
 > pharmacist or doctor has the last word. [How it decides, and what it cannot know](docs/safety.md).
@@ -33,6 +33,9 @@ device.
   failure of five companies takes 35 instead of 66. No other fifty can do better, and that is proved.
 * **People's spellings can be read.** On 191 everyday Arabic spellings of brands it had never seen, the search
   puts the right one first 98% of the time. Nearest spelling on the list manages 63%.
+
+* **A photo of the box is enough.** On 120 photos of real Egyptian boxes, taken at any angle by two phones kept for
+  the test, the right medicine and strength came first in 118. Ten medicines only, so the person still confirms.
 
 Prices are from June 2026, and [the evaluation](docs/evaluation.md) says how far each figure can be trusted.
 
@@ -88,7 +91,9 @@ Three tools, all read-only: `find_medicine`, `alternatives` and `supply_risk`.
    by likeness: chlorpropamide and chlorpromazine are two letters apart.
 3. **It hears names.** A neural network of 83,000 weights, one byte each, places what was typed beside the
    brands it sounds like. It runs in plain JavaScript in the page.
-4. **It measures the market.** Which companies' failure would hurt most, and which medicines most need another
+4. **It sees the box.** Two networks of 5.8 MB together find the writing and read it in the phone, whichever way up.
+   If the name is not clear it says nothing.
+5. **It measures the market.** Which companies' failure would hurt most, and which medicines most need another
    maker, are solved exactly as integer programs.
 
 [The method](docs/method.md) goes through each part. [Related work](docs/related-work.md) says what already
@@ -110,6 +115,8 @@ python -m http.server --directory docs      # the page, on http://localhost:8000
 
 The list is the [Egyptian Drug Database](https://github.com/karem505/egyptian-drug-database) (CC0), in one
 fixed version checked by its hash. The photograph of the pharmacy is by 𐰇𐱅𐰚𐰤, CC BY-SA 4.0.
-[More about the data](docs/data.md). The code is under the [MIT licence](LICENSE).
+The photos that
+the reader is tested on are by Esraa Abdelmaksoud, Ahmed Gadallah and Ahmed Asad, CC BY 4.0, and the two networks
+are from PaddleOCR, Apache 2.0. [More about the data](docs/data.md). The code is under the [MIT licence](LICENSE).
 
 Badeel is independent of the Egyptian Drug Authority and of every company named in the list.
