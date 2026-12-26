@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-27)
+
+* For a medicine with several ingredients, the strengths are now said to be in the order printed on the box. Until now a
+  reader could take the first strength for the first ingredient, which is wrong for some, such as indacaterol with
+  glycopyrronium.
+
 ## 0.2.0 (2026-12-26)
 
 Photograph the box.

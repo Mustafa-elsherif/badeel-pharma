@@ -60,6 +60,12 @@ question, and a warning too few can cost more.
   another company's box.
 * The photo is read in the phone. It is not sent, stored or logged.
 
+## When there are two ingredients
+
+The list gives the ingredients in one order and the box may print the strengths in another: 110/50 mcg is indacaterol 110
+and glycopyrronium 50. Badeel matches boxes with the same pair printed the same way, but does not say which amount
+belongs to which ingredient, and tells the reader so.
+
 ## What it cannot know
 
 * **You.** Allergies, pregnancy, age, kidneys, liver and other medicines are not on the label.

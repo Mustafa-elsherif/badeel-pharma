@@ -221,6 +221,7 @@
     const count = both(makers === 1 ? "شركة واحدة بتبيعه" : makers === 2 ? "شركتين بيبيعوه" : `${number(makers)} ${makers <= 10 ? "شركات" : "شركة"} بتبيعه`, `${makers} ${makers === 1 ? "company sells" : "companies sell"} it`);
     const slip = make("div", { class: `slip${level === 2 ? " stop" : level ? " care" : ""}` },
       make("div", {}, make("div", { class: "rx" }, `${actives(g[0])} — ${strength(g)}`), make("p", {}, `${about}. ${makers ? count : both("مفيش منه حاجة متوفرة دلوقتي", "None is available now")}.`),
+        mixed(g) ? make("p", {}, both(...ORDER)) : null,
         reason ? make("p", {}, make("strong", {}, both("خد بالك: ", "Take care: ")), both(reason[0], reason[1])) : null),
       !level && save > 0.03 ? make("div", { class: "mine" }, make("b", {}, percent(save)), both("أقصى توفير", "most you could save")) : null);
     if (level === 2) return [slip];
@@ -233,10 +234,12 @@
         make("span", {}, both("الأرخص الأول. العلب هنا مرسومة، شكلها الحقيقي مختلف، فدوّر بالاسم.", "Cheapest first. The boxes are drawings and the real ones look different, so go by the name.")))];
   }
 
+  const ORDER = ["التركيزات بترتيب المكتوب على العلبة، مش بترتيب أسماء المواد هنا.", "The strengths are as printed on the box, not in the order of the ingredients here."];
+  const mixed = (g) => new Set(g[1].map(String)).size > 1;
   function paper(g, f) {
     const d = make("dialog", { class: "paper" }, make("p", {}, both("عايز بديل فيه نفس ده بالظبط:", "I need an alternative with exactly this:")),
       make("div", { class: "rx", dir: "ltr" }, actives(g[0])), make("div", { class: "rx", dir: "ltr" }, strength(g)),
-      make("p", {}, `${form(f, 2)} · ${FORMS[f] ? FORMS[f][3] : f}`), make("button", { type: "button", on: () => d.close() }, both("تمام", "Close")));
+      mixed(g) ? make("p", {}, both(...ORDER)) : null, make("p", {}, `${form(f, 2)} · ${FORMS[f] ? FORMS[f][3] : f}`), make("button", { type: "button", on: () => d.close() }, both("تمام", "Close")));
     d.addEventListener("close", () => d.remove());
     document.body.append(d);
     d.showModal();

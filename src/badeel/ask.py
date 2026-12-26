@@ -24,6 +24,7 @@ RELEASED = {
     "in the cheek": "kept in the cheek",
 }
 TAKEN = {"melts": "melts in the mouth", "chewed": "chewed", "in water": "put in water first"}
+ORDER = "the strengths are as printed on the box, not in the order of the ingredients here"
 LEVEL = ["a pharmacist can offer it", "ask the doctor first", "only the treating doctor decides"]
 
 
@@ -108,6 +109,8 @@ class Market:
             "form": g.family + (f", {RELEASED[g.release]}" if g.release else ""),
             "care": LEVEL[level],
         }
+        if len(set(g.strength)) > 1:
+            out["strength_order"] = ORDER
         if why:
             out |= {"why_care": REASONS[why][1], "why_care_ar": REASONS[why][0]}
         if level == SPECIALIST:

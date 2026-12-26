@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "badeel-pharma"
-version = "0.2.0"
+version = "0.2.1"
 description = "Finds medicines sold in Egypt with the same active ingredient, strength and form"
 readme = "README.md"
 requires-python = ">=3.11"

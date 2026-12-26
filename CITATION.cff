@@ -7,6 +7,6 @@ authors:
     given-names: Mustafa
 repository-code: https://github.com/Mustafa-elsherif/badeel-pharma
 license: MIT
-version: 0.2.0
+version: 0.2.1
 date-released: "2026-12-24"
 keywords: [medicines, generic substitution, Egypt, cross-script search, supply resilience]

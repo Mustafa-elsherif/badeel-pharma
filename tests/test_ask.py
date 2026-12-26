@@ -25,6 +25,7 @@ def test_the_cheapest_comes_first_and_doubtful_prices_last(market):
     sure = [q for q in a["alternatives"] if not q["price_may_be_old"]]
     assert names[-1].startswith("E-MOXCLAV") and a["alternatives"][-1]["price_may_be_old"]
     assert [q["price_of_one_egp"] for q in sure] == sorted(q["price_of_one_egp"] for q in sure)
+    assert "as printed on the box" in a["strength_order"]
     assert a["strength"] == "875 mg + 125 mg" and a["care"] == "a pharmacist can offer it"
     assert "AUGMENTIN 1 GM 14 F.C.TABS." not in names
 

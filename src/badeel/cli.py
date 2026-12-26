@@ -30,6 +30,8 @@ def show_like(market: Market, asked: str) -> int:
     print(p.name, "|", p.arabic, "|", p.maker)
     if "active_ingredients" in a:
         print(f"{' + '.join(a['active_ingredients'])}, {a['strength']}, {a['form']}")
+        if "strength_order" in a:
+            print("Note:", a["strength_order"])
         print("Care:", a["care"] + (f". {a['why_care']}" if "why_care" in a else ""))
     if not a["alternatives"]:
         print("Nothing to offer:", a["why_none"])
