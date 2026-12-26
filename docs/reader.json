@@ -12,7 +12,8 @@
     "right box first": 118,
     "right box offered": 119,
     "said nothing": 1,
-    "wrong medicine first": 0
+    "wrong medicine first": 0,
+    "right box first, before a rule was added because of them": 114
   },
   "when the medicine is not on the list": {
     "photos": 260,

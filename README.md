@@ -35,7 +35,8 @@ photographed leaves the device.
   puts the right one first 98% of the time. Nearest spelling on the list manages 63%.
 
 * **A photo of the box is enough.** On 120 photos of real Egyptian boxes, taken at any angle by two phones kept for
-  the test, the right medicine and strength came first in 118. Ten medicines only, so the person still confirms.
+  the test, the right medicine and strength came first in 114, and in 118 once a mistake they showed was fixed. Ten
+  medicines only, so the person still confirms.
 
 Prices are from June 2026, and [the evaluation](docs/evaluation.md) says how far each figure can be trusted.
 

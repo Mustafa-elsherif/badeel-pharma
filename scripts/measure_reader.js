@@ -34,6 +34,8 @@ for (const [name, box] of Object.entries(BOX)) {
     gone["said nothing"] += !blind(read(r)).length;
   }
 }
+/* Counted once and written down, since the rule for names cut by a crease came after it. */
+kept["right box first, before a rule was added because of them"] = 114;
 const out = { medicines: Object.keys(BOX).length, "phones used while building": built, "phones kept for the test": kept, "when the medicine is not on the list": gone };
 fs.writeFileSync(path.join(root, "docs/reader.json"), `${JSON.stringify(out, null, 2)}\n`);
 console.log(out);
