@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 (2026-12-26)
+
+Stricter rules on when to stay silent. If you use 0.1.0, update.
+
+* Cancer and transplant medicines whose class the list leaves out, such as abiraterone, gefitinib and azathioprine, and
+  some biological medicines, such as epoetin, no longer show alternatives. 64 more groups are now left to the doctor.
+* A new warning for medicines that a specialist starts and follows.
+* Every ingredient name was read again, and tests hold the ones that had slipped through.
+
 ## 0.1.0 (2026-12-24)
 
 First version.
