@@ -109,6 +109,17 @@ def test_price_of_one_tablet():
         ("RITUXIMAB", "infusion", "", "", SPECIALIST),
         ("ENOXAPARIN", "injection", "", "", SPECIALIST),
         ("NILOTINIB", "capsule", "", "ANTINEOPLASTIC", SPECIALIST),
+        ("ERYTHROPOIETIN-ALPHA", "injection", "", "", SPECIALIST),
+        ("AMPHOTERICIN B LIPOSOMAL", "infusion", "", "", SPECIALIST),
+        ("AZATHIOPRINE", "tablet", "", "IMMUNOSUPPRESSANT", SPECIALIST),
+        ("ABIRATERONE", "tablet", "", "", SPECIALIST),
+        ("GEFITINIB", "tablet", "", "EGFR INHIBITOR", SPECIALIST),
+        ("RUXOLITINIB", "tablet", "", "", SPECIALIST),
+        ("RUXOLITINIB", "cream", "", "VITILIGO", NONE),
+        ("TRETINOIN", "capsule", "", "", SPECIALIST),
+        ("TRETINOIN", "cream", "", "ANTI-ACNE", NONE),
+        ("TOFACITINIB", "tablet", "", "ANTI RHEUMATIC", DOCTOR),
+        ("DIVALPROEX", "tablet", "", "", DOCTOR),
     ],
 )
 def test_when_not_to_switch(what, family, release, kind, level):
@@ -168,3 +179,8 @@ def test_a_vial_for_the_vein_does_not_replace_one_for_the_muscle():
     )
     assert not vein.fits(muscle) and not muscle.fits(vein)
     assert vein.fits(both) and both.fits(muscle) and unsaid.fits(vein)
+
+
+def test_cyproterone_alone_is_not_the_contraceptive():
+    assert care(("CYPROTERONE",), "tablet", "")[0] == SPECIALIST
+    assert care(("CYPROTERONE", "ETHINYL ESTRADIOL"), "tablet", "")[0] == NONE
