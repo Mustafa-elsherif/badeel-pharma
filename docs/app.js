@@ -102,10 +102,60 @@
     const list = M.byBrand[b];
     all = false;
     open = list.length === 1 ? list[0] : -1;
-    M.now = b;
+    M.now = b; snapped = null; turn++;
     show();
     $("glass").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+
+  /* A photo of the box. It is read by a worker in the phone, and the person says which one it is. */
+  let reader = null, turn = 0, match = null, snapped = null;
+  function ask(photo, tell) {
+    reader ||= new Worker("reader/worker.js", { type: "module" });
+    const id = ++turn;
+    return new Promise((ok, no) => {
+      reader.onerror = () => { reader = null; no(new Error("the reader did not open")); };
+      reader.onmessage = ({ data }) => { if (data.id !== id) return; if (data.at) tell(data.at); else if (data.wrong) no(new Error(data.wrong)); else ok(data.lines); };
+      reader.postMessage({ id, photo }, [photo.data.buffer]);
+    });
+  }
+  async function snap(file) {
+    if (!file || !M) return;
+    const mine = turn + 1, say = (a, e) => { snapped.say = [a, e]; $("lamp").textContent = ""; seen(); };
+    M.now = undefined; $("q").value = ""; suggest();
+    const c = make("canvas", { role: "img", "aria-label": both("الصورة اللي اخترتها", "The photo you chose") });
+    snapped = { c, say: null, lines: [], list: null };
+    say("بنفتح الصورة…", "Opening the photo…");
+    try {
+      const b = await createImageBitmap(file, { imageOrientation: "from-image" }), s = Math.min(1, 1600 / Math.max(b.width, b.height));
+      c.width = Math.round(b.width * s); c.height = Math.round(b.height * s);
+      const g = c.getContext("2d", { willReadFrequently: true });
+      g.drawImage(b, 0, 0, c.width, c.height); b.close();
+      const d = g.getImageData(0, 0, c.width, c.height);
+      say("بنجهّز القراية. أول مرة بس بتنزّل حوالي ١٠ ميجا، وبعد كده من غير نت…", "Getting ready to read. The first time takes about 10 MB, and after that no connection…");
+      const lines = await ask({ width: d.width, height: d.height, data: d.data }, () => say("بنقرا المكتوب على العلبة…", "Reading what is on the box…"));
+      if (turn !== mine) return;
+      match ||= window.makeMatcher(M);
+      snapped.lines = lines; snapped.list = match(lines); snapped.say = null;
+    } catch (why) {
+      if (turn > mine) return;
+      console.warn(why);
+      snapped.say = null; snapped.failed = true;
+    }
+    seen();
+  }
+  function seen() {
+    if (!snapped) return;
+    const { c, say, lines, list, failed } = snapped, again = make("label", { class: "again", for: "camera" }, both("صوّر تاني", "Take another photo"));
+    const read = [...lines].sort((a, b) => b.tall - a.tall).slice(0, 4).map((l) => l.text).join(" · ");
+    const words = say ? [make("p", { class: "wait" }, both(...say))]
+      : failed ? [make("h3", {}, both("القراية ما اشتغلتش", "The reader did not start")), make("p", {}, both("أول مرة محتاجة نت. جرّب تاني وانت متصل، أو اكتب الاسم فوق.", "The first time needs a connection. Try again with one, or write the name above.")), again]
+      : !list.length ? [make("h3", {}, both("الاسم مش واضح، أو مش في القائمة", "The name is not clear, or is not on the list")), make("p", {}, both("قرّب من وش العلبة اللي عليه الاسم الإنجليزي، في نور كويس. أو اكتب الاسم فوق.", "Come closer to the side with the English name, in good light. Or write the name above.")), again]
+      : [make("h3", {}, both("هي دي علبتك؟ راجع الاسم والتركيز.", "Is this your box? Check the name and strength.")),
+        make("ul", {}, ...list.map(({ i, b }) => make("li", {}, make("button", { type: "button", on: () => { snapped = null; $("q").value = M.brands[b]; M.now = b; open = i; all = false; show(); } }, make("span", { dir: "ltr" }, M.name[i]), make("small", {}, M.status[i] ? both("غير متوفر", "not available") : pounds(M.price[i])))))),
+        make("p", { class: "read" }, both("اللي قريناه: ", "What was read: "), make("bdi", {}, read)), make("p", {}, both("مش هي؟ اكتب الاسم فوق، أو ", "Not this one? Write the name above, or "), again)];
+    $("glass").replaceChildren(make("div", { class: "which seen" }, c, make("div", {}, ...words)));
+  }
+  for (const id of ["camera", "album"]) $(id).addEventListener("change", (e) => { const [file] = e.target.files; snap(file); e.target.value = ""; });
 
   const pounds = (v) => both(`${number(v, v < 10 ? 2 : v < 100 ? 1 : 0)} ج`, `EGP ${number(v, v < 10 ? 2 : v < 100 ? 1 : 0)}`);
   function old(k) { // priced so far below the rest that the price has probably not been updated
@@ -136,6 +186,7 @@
 
   function show() {
     const glass = $("glass"), list = M.byBrand[M.now];
+    if (list === undefined && snapped) { seen(); return; }
     if (list === undefined) { glass.replaceChildren(); return; }
     const parts = [];
     if (list.length > 1 && open >= 0) {
@@ -245,6 +296,8 @@
     bars("shield-chart", [[both("دلوقتي", "today"), s["worst before"], number(s["worst before"])], [both("٥٠ بقاعدة بسيطة", "50 by a simple rule"), s["by a simple rule"], number(s["by a simple rule"])], [both("٥٠ مختارين", "50 well chosen"), s["worst after"], number(s["worst after"]), "#0f9d4f"]], 40, 150);
     const t = facts.search.tests, day = t["Everyday Arabic spellings, by hand"];
     $("how-search").textContent = both(`الناس بتكتب الدواء زي ما بتسمعه. شبكة عصبية صغيرة جوه الصفحة بتقرأ الحروف، عربي أو إنجليزي، وبتلاقي الاسم اللي صوته قريب. اتجرّبت على ${number(day.model.asked)} اسم مكتوبين بالإيد عمرها ما شافتهم: الاسم الصح طلع في أول خمسة في ${percent(day.model["in first 5"])} من المرات. البحث العادي في الأسماء العربي المسجلة بيجيبه ${percent(day["nearest spelling on the list"]["in first 5"])}.`, `People write medicines as they hear them. A small neural network inside the page reads the letters, Arabic or Latin, and finds the name that sounds closest. On ${day.model.asked} everyday spellings written by hand, of names it had never seen, the right one was in its first five ${percent(day.model["in first 5"])} of the time. Ordinary matching on the recorded Arabic names manages ${percent(day["nearest spelling on the list"]["in first 5"])}.`);
+    const f = facts.photos["phones kept for the test"], away = facts.photos["when the medicine is not on the list"];
+    $("how-photo").textContent = both(`صوّر وش العلبة من أي ناحية، حتى لو مقلوبة. شبكتين صغيرين جوه التليفون بيلاقوا الكلام ويقروه، والصورة مش بتخرج منه. على ${number(f.photos)} صورة بتليفونين ما اتجرّبش عليهم وإحنا بنعمله، طلع الدواء الصح بتركيزه الأول في ${number(f["right box first"])}. دول ${number(facts.photos.medicines)} أدوية بس، فراجع الاسم بعينك. ولما شيلنا الدواء من القائمة، سكت في ${number(away["said nothing"])} من ${number(away.photos)} صورة بدل ما يخمّن.`, `Photograph the front of the box from any side, even upside down. Two small networks inside the phone find the writing and read it, and the photo never leaves. On ${f.photos} photos from two phones not used while building it, the right medicine and strength came first in ${f["right box first"]}. That is ${facts.photos.medicines} medicines only, so check the name yourself. With the medicine taken off the list, it said nothing in ${away["said nothing"]} of ${away.photos} photos instead of guessing.`);
     $("how-care").textContent = both(`${number(facts.care["2"])} مجموعة مش بنعرض ليها بديل خالص: أدوية الأورام وزراعة الأعضاء والأدوية الحيوية. و${number(facts.care["1"])} مجموعة بنعرضها مع تحذير وسببه، زي أدوية الصرع والسيولة والغدة والمفعول الممتد.`, `${number(facts.care["2"])} groups get no alternative at all: cancer, transplant and biological medicines. Another ${number(facts.care["1"])} are shown with a warning and its reason, such as those for epilepsy, blood thinning, thyroid, or slow release.`);
   }
 
@@ -269,15 +322,15 @@
   (async function () {
     const get = async (p) => { const r = await fetch(p); if (!r.ok) throw new Error(p); return r; };
     try {
-      const [m, names, weights, results, tests] = await Promise.all([
+      const [m, names, weights, results, tests, photos] = await Promise.all([
         get("data/market.json").then((r) => r.json()), get("data/names.bin").then((r) => r.arrayBuffer()),
-        get("data/search.json").then((r) => r.json()), get("results.json").then((r) => r.json()), get("search.json").then((r) => r.json())]);
-      M = m; facts = results; facts.search = tests;
+        get("data/search.json").then((r) => r.json()), get("results.json").then((r) => r.json()), get("search.json").then((r) => r.json()), get("reader.json").then((r) => r.json())]);
+      M = m; facts = results; facts.search = tests; facts.photos = photos;
       M.byBrand = M.brands.map(() => []); M.byGroup = M.groups.map(() => []);
       M.brand.forEach((b, i) => { if (b >= 0) M.byBrand[b].push(i); });
       M.group.forEach((g, i) => { if (g >= 0) M.byGroup[g].push(i); });
       search = window.makeSearch(weights, M.brands, new Int8Array(names));
-      $("lamp").textContent = ""; $("q").disabled = false;
+      $("lamp").textContent = ""; $("q").disabled = false; $("snap").hidden = !(window.Worker && window.createImageBitmap);
       ledger(); suggest();
     } catch (why) {
       console.error(why);

@@ -3,7 +3,8 @@
    copy for next time, so it works in a lift, a village, or with no credit left. */
 const NAME = "badeel";
 const FILES = [
-  "./", "style.css", "search.js", "app.js", "manifest.webmanifest", "results.json", "search.json",
+  "./", "style.css", "search.js", "app.js", "manifest.webmanifest", "results.json", "search.json", "reader.json",
+  "reader/match.js", "reader/worker.js",
   "data/market.json", "data/names.bin", "data/search.json",
   "fonts/reem-kufi.woff2", "fonts/alexandria.woff2", "fonts/rokkitt.woff2",
   "photos/anwar.webp", "photos/anwar-small.webp", "photos/druggist.webp", "icons/icon.svg", "icons/icon-192.png",
@@ -18,6 +19,8 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const box = await caches.open(NAME);
     const kept = await box.match(e.request, { ignoreSearch: true });
+    // the parts that read a photo are large and are fetched once, the first time a box is photographed
+    if (kept && /\.(onnx|wasm)$/.test(url.pathname)) return kept;
     const fresh = fetch(e.request).then((r) => { if (r.ok) box.put(e.request, r.clone()); return r; });
     if (!kept) return fresh;
     e.waitUntil(fresh.catch(() => {}));

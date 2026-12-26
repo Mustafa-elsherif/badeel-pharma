@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#3a2d24">
-<meta name="description" content="Badeel finds medicines sold in Egypt with the same active ingredient, strength and form, and what each costs a tablet. It works without a connection, and nothing you type leaves the phone.">
+<meta name="description" content="Badeel finds medicines sold in Egypt with the same active ingredient, strength and form, and what each costs a tablet. It works without a connection, and nothing you type or photograph leaves the phone.">
 <title>بديل: نفس المادة الفعالة، بسعر تاني</title>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -38,6 +38,12 @@
     </div>
     <ul id="found" role="listbox" hidden></ul>
     <p class="tries" id="tries"></p>
+    <p class="snap" id="snap" hidden>
+      <label class="shoot" for="camera"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 7.500h4l1.600-2.500h6.800L17 7.500h4v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.700" fill="none" stroke="currentColor" stroke-width="2"/></svg><span lang="ar">صوّر العلبة</span><span lang="en">Photograph the box</span></label>
+      <input id="camera" type="file" accept="image/*" capture="environment">
+      <label class="album" for="album"><span lang="ar">أو اختار صورة عندك</span><span lang="en">or choose a photo you have</span></label>
+      <input id="album" type="file" accept="image/*">
+    </p>
   </div>
   <div class="glass" id="glass" aria-live="polite"></div>
 </section>
@@ -82,7 +88,9 @@
     <h2 id="how-title"><span lang="ar">بيشتغل إزاي</span><span lang="en">How it works</span></h2>
     <h3><span lang="ar">بيسمعك</span><span lang="en">It hears you</span></h3>
     <p id="how-search"></p>
-    <h3><span lang="ar">بيقرأ العلبة</span><span lang="en">It reads the box</span></h3>
+    <h3><span lang="ar">بيشوف العلبة</span><span lang="en">It sees the box</span></h3>
+    <p id="how-photo"></p>
+    <h3><span lang="ar">بيفهم الاسم</span><span lang="en">It understands the label</span></h3>
     <p><span lang="ar">اسم الدواء في مصر فيه كل حاجة تقريبًا: التركيز والشكل وعدد الأقراص وهل هو متوفر. بديل بيفصلهم، وبيوحّد أسماء المواد الفعالة، ولو حاجة واحدة ناقصة بيقول «مش متأكد» ومش بيخمّن.</span><span lang="en">An Egyptian trade name holds nearly everything: strength, form, number of tablets, whether it is available. Badeel takes it apart and gives each active ingredient one name. If one thing is missing it says it is not sure, and does not guess.</span></p>
     <h3><span lang="ar">بيعرف امتى يسكت</span><span lang="en">It knows when to stay silent</span></h3>
     <p id="how-care"></p>
@@ -92,13 +100,14 @@
 </main>
 
 <footer>
-  <p><span lang="ar"><b>اللي بتكتبه بيفضل عندك.</b> الصفحة كلها جوه تليفونك، بتشتغل من غير نت، ومش بتبعت ولا كلمة لأي حد.</span><span lang="en"><b>What you type stays with you.</b> The whole page lives in your phone, works without a connection, and sends nothing to anyone.</span></p>
+  <p><span lang="ar"><b>اللي بتكتبه وبتصوّره بيفضل عندك.</b> الصفحة كلها جوه تليفونك، بتشتغل من غير نت، ومش بتبعت ولا كلمة ولا صورة لأي حد.</span><span lang="en"><b>What you type or photograph stays with you.</b> The whole page lives in your phone, works without a connection, and sends nothing to anyone.</span></p>
   <p id="install" hidden><button type="button" id="install-button"><span lang="ar">ثبّته على التليفون</span><span lang="en">Install it on this phone</span></button></p>
   <p><span lang="ar">الأدوية من <a href="https://github.com/karem505/egyptian-drug-database">قاعدة بيانات الأدوية المصرية</a> (CC0). بديل مشروع مستقل، مش تابع لهيئة الدواء ولا لأي شركة.</span><span lang="en">Medicines from the <a href="https://github.com/karem505/egyptian-drug-database">Egyptian Drug Database</a> (CC0). Badeel is independent of the Drug Authority and of every company.</span></p>
   <p><span lang="ar">الصور:</span><span lang="en">Photographs:</span> <a href="https://commons.wikimedia.org/wiki/File:Pharmacy_Anwar.jpg"><span lang="ar">صيدلية الأنوار، القاهرة</span><span lang="en">Anwar Pharmacy, Cairo</span></a>, 𐰇𐱅𐰚𐰤, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:A_satisfied_customer_stands_by_a_drug_store_on_a_street_in_C_Wellcome_V0019265.jpg">Amedeo Preziosi</a>, Wellcome Collection, <span lang="ar">ملكية عامة</span><span lang="en">public domain</span>.</p>
   <p><span lang="ar">مصطفى الشريف، ٢٠٢٦. الكود برخصة MIT.</span><span lang="en">Mustafa ElSherif, 2026. Code under the MIT licence.</span></p>
 </footer>
 <script src="search.js" defer></script>
+<script src="reader/match.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

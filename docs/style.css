@@ -56,6 +56,20 @@ label { display: block; font-weight: 700; margin-bottom: .45rem; }
 .tries button { border: 1px solid var(--iron); background: none; padding: .1rem .8rem; font-weight: 600; }
 .tries button:hover { background: var(--paper); }
 
+.snap { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+.snap[hidden] { display: none; }
+.snap label { margin: 0; cursor: pointer; }
+.snap input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.shoot { display: flex; gap: .6rem; align-items: center; background: var(--iron); color: var(--paper); padding: .6rem 1.3rem; font-size: 1.1rem; }
+.shoot:hover { background: var(--lamp-dark); }
+.album, .again { text-decoration: underline; text-underline-offset: .25em; font-weight: 600; cursor: pointer; }
+.again { display: inline; margin: 0; }
+.snap input:focus-visible + .album, .snap:has(#camera:focus-visible) .shoot, .snap:has(#album:focus-visible) .album { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.seen { display: grid; grid-template-columns: minmax(7rem, 15rem) 1fr; gap: 1.2rem 1.6rem; align-items: start; }
+.seen canvas { width: 100%; height: auto; display: block; max-height: 20rem; object-fit: contain; object-position: top; }
+.seen .read { margin-top: .8rem; color: var(--iron-soft); font-size: .92rem; overflow-wrap: anywhere; }
+.wait { font-weight: 600; }
+
 .glass { margin: 1.6rem auto 0; max-width: 84rem; }
 .glass:empty { display: none; }
 .which { background: var(--paper); padding: 1rem 1.2rem 1.2rem; border: 2px solid var(--wood-edge); }
@@ -143,6 +157,8 @@ footer button { border-color: #e8d9bf; }
   .how figure { max-width: 20rem; }
 }
 @media (max-width: 36rem) {
+  .seen { grid-template-columns: 1fr; }
+  .seen canvas { max-height: 12rem; object-position: center; }
   .slip { grid-template-columns: 1fr; }
   .slip .mine { text-align: start; }
   .shelves { border-width: 9px; padding-inline: .4rem; }

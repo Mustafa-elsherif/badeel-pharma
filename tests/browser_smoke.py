@@ -15,6 +15,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+PHOTO = Path(__file__).resolve().parent / "photos" / "flagyl.jpg"
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 
 
@@ -61,6 +62,16 @@ def check(page, width: int, wrong: list[str]) -> None:
             wrong.append(f"{lang} at {width}: {over} px too wide")
 
 
+def photograph(page) -> None:
+    """A real box, lying on its side: read in the page, then confirmed by hand."""
+    page.locator("#camera").set_input_files(PHOTO)
+    choice = page.locator(".seen button").first
+    expect(choice).to_contain_text("FLAGYL 500MG 20 TAB.", timeout=90_000)
+    choice.click()
+    expect(page.locator(".slip .rx")).to_contain_text("METRONIDAZOLE")
+    assert page.locator(".pack.yours").count() == 1
+
+
 def main() -> int:
     server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(DOCS)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -83,11 +94,13 @@ def main() -> int:
         page.goto(url)
         page.wait_for_function("navigator.serviceWorker.controller !== null", timeout=30_000)
         expect(page.locator("#q:enabled")).to_be_visible(timeout=20_000)
+        photograph(page)  # the first photo fetches the reader, and the page keeps it
         server.shutdown()
         server.server_close()
         context.set_offline(True)
         page.reload()
         check(page, 390, wrong)
+        photograph(page)
         browser.close()
     print(*wrong, sep="\n") if wrong else print("The page works, with and without a connection")
     return bool(wrong)

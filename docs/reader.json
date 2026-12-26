@@ -1,0 +1,21 @@
+{
+  "medicines": 10,
+  "phones used while building": {
+    "photos": 140,
+    "right box first": 140,
+    "right box offered": 140,
+    "said nothing": 0,
+    "wrong medicine first": 0
+  },
+  "phones kept for the test": {
+    "photos": 120,
+    "right box first": 118,
+    "right box offered": 119,
+    "said nothing": 1,
+    "wrong medicine first": 0
+  },
+  "when the medicine is not on the list": {
+    "photos": 260,
+    "said nothing": 260
+  }
+}
